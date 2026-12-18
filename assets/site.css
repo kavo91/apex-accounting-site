@@ -206,3 +206,7 @@ p { margin: 0 0 1em; }
 .foot .brand-word b { font-size: 20px; }
 @media (max-width: 760px) { .foot-in { grid-template-columns: 1fr; } }
 .nw { white-space: nowrap; }
+.demo-cta { margin-top: 36px; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--blue); border-radius: var(--r); padding: 24px 28px; }
+.demo-cta h3 { margin-bottom: 6px; }
+.demo-cta p { color: var(--muted); margin: 0; max-width: 64ch; }
+@media (max-width: 720px) { .demo-cta { flex-direction: column; align-items: flex-start; } }

@@ -15,9 +15,20 @@ Live at **https://kavo91.github.io/apex-accounting-site/** (GitHub Pages, served
 | `assets/fonts/` | Saira Condensed, Inter and JetBrains Mono, self-hosted (no font CDN). Each ships with its SIL Open Font License. |
 | `assets/img/` | App screenshots (made-up test data only) and the social share image `og.png`. |
 | `assets/icons/` | The racing-line mark, favicons and the touch icon. |
+| `demo/` | The live demo: the real Apex web app (built with relative paths), answering its `/api` calls from `demo-data.json`, a recording of Apex's own made-up demo workspace. `demo-shim.js` serves those answers and refuses every change. |
 
-No build step, no trackers, no third-party requests. Open `index.html` or run
+The landing page has no build step, no trackers, no third-party requests. Open `index.html` or run
 `python3 -m http.server` in this folder to preview.
+
+## Refreshing the demo
+
+`tools/demo/` holds the scripts. From a checkout of the Apex repo, with its dependencies
+installed: build `web/` with `--base=./`, run the app locally on synthetic data only
+(`tools.pgtest` + `tools.e2e.run`, with `tools/demo/caddy` standing in for Caddy), let
+`tools/demo/record.mjs` make the demo workspace and visit every screen, then
+`python3 tools/demo/assemble.py <dist> <recording.json> demo`. The assemble step drops the
+service worker, swaps any personal or other-product names for generic words, and wires
+in the shim. Never record from a live copy of Apex.
 
 ## Rules for changes
 
