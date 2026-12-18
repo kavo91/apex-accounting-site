@@ -38,6 +38,7 @@
         if (same && same.length) hit = data[same[0]];
       }
       if (!hit) return respond(404, JSON.stringify({ detail: 'not_found' }));
+      if (hit.b64) { var bin = atob(hit.body), bytes = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return respond(hit.status, bytes, hit.type); }
       return respond(hit.status, hit.body, hit.type);
     });
   };

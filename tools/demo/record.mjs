@@ -13,7 +13,11 @@ const rec = {}; let recording = false;
 page.on('response', async (r) => {
   const u = new URL(r.url()); if (!u.pathname.startsWith('/api/') || !recording) return;
   const req = r.request(); if (req.method() !== 'GET') { rec.__writes = rec.__writes || {}; rec.__writes[`${req.method()} ${u.pathname}`] = r.status(); return; }
-  try { const body = await r.text(); rec[u.pathname + u.search] = { status: r.status(), type: r.headers()['content-type'] || '', body }; } catch {}
+  try {
+    const type = r.headers()['content-type'] || '';
+    if (/pdf|image\//.test(type)) { rec[u.pathname + u.search] = { status: r.status(), type, b64: 1, body: (await r.body()).toString('base64') }; return; }
+    const body = await r.text(); rec[u.pathname + u.search] = { status: r.status(), type, body };
+  } catch {}
 });
 page.on('pageerror', (e) => console.log('pageerror', e.message));
 await page.goto(origin + '/');
@@ -58,5 +62,17 @@ while (queue.length) {
   await page.screenshot({ path: `shot-${h.slice(2).replace(/\W/g,'_') || 'root'}.png` });
   console.log('visited', h, Object.keys(rec).length, 'queue', queue.length);
 }
+// Invoices: open each one's email preview and PDF (reads only), so the demo can show them.
+await page.goto(`${origin}/#/invoices`); await page.waitForLoadState('networkidle').catch(()=>{}); await page.waitForTimeout(2000);
+const main2 = page.locator('main');
+for (const name of ['Preview PDF', 'Payments', 'Changes after issue', 'Comments', 'Preview and send']) {
+  const all = await main2.getByRole('button', { name, exact: true }).all();
+  for (const btn of all) {
+    await btn.click({ timeout: 2000 }).catch(()=>{}); await page.waitForTimeout(900);
+    if (name === 'Preview and send') { for (const d of await main2.getByRole('button', { name: 'Download PDF', exact: true }).all()) { await d.click({ timeout: 2000 }).catch(()=>{}); await page.waitForTimeout(700); } }
+  }
+}
+await page.waitForLoadState('networkidle').catch(()=>{}); await page.waitForTimeout(1000);
+console.log('invoices done', Object.keys(rec).length);
 fs.writeFileSync('recording.json', JSON.stringify(rec, null, 1));
 await browser.close();

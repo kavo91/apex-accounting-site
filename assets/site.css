@@ -127,3 +127,11 @@ section.wrap.row + section.wrap.row, section.wrap.row + section { border-top: 1p
 .foot { border-top: 1px solid var(--rule); padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
 .foot-in { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .foot p { margin: 0; display: flex; align-items: center; gap: 8px; }
+
+/* Invoicing: the editor and the PDF it makes, side by side */
+.pair { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; align-items: start; margin-top: 40px; }
+.shot.paper img { background: #fff; border-color: #cfcfca; }
+.points { list-style: none; padding: 0; margin: 40px 0 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 40px; }
+.points li { color: var(--muted); font-size: 16px; }
+.points b { display: block; color: var(--ink); margin-bottom: 2px; }
+@media (max-width: 880px) { .pair, .points { grid-template-columns: 1fr; } }
