@@ -31,6 +31,7 @@ if (process.env.SEED_HOOK) { const { seed } = await import(process.env.SEED_HOOK
 recording = true;
 await page.goto(`${origin}/#/home`); await page.reload(); await page.waitForLoadState('networkidle').catch(()=>{}); await page.waitForTimeout(3000);
 for (const b of await page.getByRole('button', { name: 'Got it' }).all()) { await b.click().catch(()=>{}); }
+await page.getByRole('button', { name: 'Hide from Home' }).click({ timeout: 3000 }).catch(()=>{}); await page.waitForTimeout(1000);
 await page.reload(); await page.waitForTimeout(3000);
 const seen = new Set(); const queue = [];
 const harvest = async () => { for (const h of await page.$$eval('a[href^="#/"]', as => as.map(a => a.getAttribute('href')))) { const r = h.split('?')[0]; if (!seen.has(r)) { seen.add(r); queue.push(r); } } };
@@ -40,7 +41,7 @@ const skip = /sign|logout|end|delete|remove|reset/i;
 while (queue.length) {
   const h = queue.shift();
   await page.goto(`${origin}/${h}`); await page.waitForLoadState('networkidle').catch(()=>{}); await page.waitForTimeout(1800);
-  await harvest();
+  if (!process.env.QUICK) await harvest();
   // Open folds and switch tabs inside the screen: these only read.
   const main = page.locator('main');
   for (const t of await main.getByRole('tab').all()) { await t.click({ timeout: 2000 }).catch(()=>{}); await page.waitForTimeout(700); }

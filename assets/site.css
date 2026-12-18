@@ -83,6 +83,7 @@ p { margin: 0 0 1em; }
 .nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
 .nav nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
 .nav nav a:hover { color: var(--text); }
+@media (max-width: 1180px) { .nav ul li:nth-child(n+6) { display: none; } }
 @media (max-width: 860px) { .nav nav { display: none; } .nav .btn-sm { margin-left: auto; } }
 
 /* Hero */
@@ -210,3 +211,26 @@ p { margin: 0 0 1em; }
 .demo-cta h3 { margin-bottom: 6px; }
 .demo-cta p { color: var(--muted); margin: 0; max-width: 64ch; }
 @media (max-width: 720px) { .demo-cta { flex-direction: column; align-items: flex-start; } }
+/* Super and net worth */
+#worth .facts { margin-top: 24px; }
+.worth-card { margin: 0; display: grid; gap: 14px; justify-items: start; }
+.worth-card .card { width: 100%; padding: 22px 24px; }
+dl.worth { margin: 12px 0 0; display: grid; gap: 10px; }
+dl.worth div { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--line); padding-bottom: 8px; font-size: 15px; }
+dl.worth dt { display: flex; align-items: center; gap: 10px; font-family: var(--body); color: var(--muted); }
+dl.worth dd { margin: 0; }
+dl.worth .pip { margin: 0; }
+.neg-pip { background: var(--coral); }
+.cap { display: grid; grid-template-columns: 1fr; gap: 6px; font-size: 13px; color: var(--muted); }
+.cap i { display: block; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--teal) var(--w), var(--line) var(--w)); }
+.cap b { font-weight: 500; color: var(--text); }
+.worth-card .muted { font-size: 13px; margin: 10px 0 0; }
+/* Property timeline */
+.timeline { display: flex; gap: 4px; margin: 36px 0 8px; border-radius: var(--r); overflow: hidden; }
+.timeline .seg { flex: var(--f); padding: 16px 16px 14px; display: grid; gap: 4px; align-content: start; font-size: 13px; color: var(--muted); background: var(--panel); border-top: 4px solid; min-width: 0; }
+.timeline .seg b { color: var(--text); font: 600 18px/1.1 var(--head); text-transform: uppercase; letter-spacing: .03em; }
+.timeline .vacant { border-color: var(--grey); }
+.timeline .build { border-color: var(--amber); }
+.timeline .rent { border-color: var(--violet); }
+.timeline .home { border-color: var(--teal); }
+@media (max-width: 760px) { .timeline { flex-direction: column; } }

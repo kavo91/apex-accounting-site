@@ -13,7 +13,7 @@ Live at **https://kavo91.github.io/apex-accounting-site/** (GitHub Pages, served
 | `assets/site.css` | Styles. Rumble Strip brand: kerb blue `#2563FF`, kerb white `#F4F4F2`, kerb red `#E5322D`, asphalt `#111214`. Dark by default, light follows the system. |
 | `assets/site.js` | The screens tab switcher (click or arrow keys). The page works without it. |
 | `assets/fonts/` | Saira Condensed, Inter and JetBrains Mono, self-hosted (no font CDN). Each ships with its SIL Open Font License. |
-| `assets/img/` | App screenshots (made-up test data only) and the social share image `og.png`. |
+| `assets/img/` | Screenshots of the live demo (`demo-*.webp`, made-up data only) and the social share image `og.png`. |
 | `assets/icons/` | The racing-line mark, favicons and the touch icon. |
 | `demo/` | The live demo: the real Apex web app (built with relative paths), answering its `/api` calls from `demo-data.json`, a recording of Apex's own made-up demo workspace. `demo-shim.js` serves those answers and refuses every change. |
 
