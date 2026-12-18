@@ -6,7 +6,8 @@
 <title>Apex Accounting · Personal tax and finance for Australians, on your own computer</title>
 <meta name="description" content="Apex Accounting sorts your bank rows into personal, sole trader and rental, links every claim to its receipt, builds your BAS from the invoices, and estimates your tax return with the ATO rule behind every figure. Self-hosted, no subscription, no telemetry.">
 <link rel="canonical" href="https://kavo91.github.io/apex-accounting-site/">
-<meta name="theme-color" content="#111214">
+<meta name="theme-color" content="#F4F4F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Apex Accounting">
 <meta property="og:title" content="Apex Accounting · Find the fastest line through tax time">
@@ -35,366 +36,171 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="kerb" aria-hidden="true"></div>
 
-<header class="nav">
+<header class="nav" id="top">
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="Apex Accounting, home">
-      <img src="assets/icons/mark.svg" alt="" width="36" height="36">
-      <span class="brand-word"><b>Apex</b><small>Accounting</small></span>
+      <img src="assets/icons/mark.svg" alt="" width="30" height="30">
+      <span>Apex Accounting</span>
     </a>
     <nav aria-label="Sections">
-      <ul>
-        <li><a href="#how">How it works</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#property">Property</a></li>
-        <li><a href="#worth">Super and net worth</a></li>
-        <li><a href="#screens">Screens</a></li>
-        <li><a href="#yours">Your data</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#access">Early access</a></li>
-      </ul>
+      <a href="#proof">Receipts</a>
+      <a href="#property">Property</a>
+      <a href="#worth">Super and net worth</a>
+      <a href="#yours">Your data</a>
+      <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-sm" href="demo/#/home">Live demo</a>
+    <a class="nav-demo" href="demo/#/home">Open the demo</a>
   </div>
 </header>
 
 <main id="main">
 
-<section class="hero" id="top">
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <p class="eyebrow">Personal tax and finance · Australia</p>
-      <h1>Find the fastest line through tax time.</h1>
-      <p class="lede">Apex sorts every bank row into <span class="nw"><span class="side side-p">Personal</span>,</span> <span class="side side-b">Sole trader</span> or <span class="side side-r">Rental</span>, ties each claim to its receipt, builds your BAS from the invoices and estimates your return with the ATO rule behind every figure. It runs on a computer you own.</p>
-      <div class="cta">
-        <a class="btn" href="demo/#/home">Try the live demo</a>
-        <a class="btn btn-ghost" href="#access">Ask for early access</a>
+<section class="hero">
+  <div class="wrap">
+    <h1>Find the fastest line through tax time.</h1>
+    <div class="hero-text">
+      <p>Apex is a personal tax and money app for an Australian household with a bit of everything: a salary, a sole trader business on the side, a rental, a home loan and a super fund.</p>
+      <p>Every bank row gets sorted to the right side of your life, every claim gets its receipt, the BAS comes from the invoices, and the tax estimate shows the ATO rule behind each figure. It runs on a computer you own.</p>
+      <p class="hero-links"><a class="btn" href="demo/#/home">Open the demo</a> <a class="link" href="#access">Ask for early access</a></p>
+    </div>
+  </div>
+  <figure class="wrap shot shot-hero">
+    <img src="assets/img/app-home.webp" width="1600" height="1000" alt="Apex Home screen in the demo: $298.81 to pay, taxable income by side, two things that need doing, and bills due soon." fetchpriority="high">
+    <figcaption>The Home screen, from the demo. The household, its numbers and its receipts are all made up.</figcaption>
+  </figure>
+</section>
+
+<section class="wrap row" id="proof">
+  <div class="row-text">
+    <h2>A receipt behind every claim</h2>
+    <p>If a row counts on your return, Apex wants its invoice, receipt or payslip. Proof needed lists the rows still missing one, biggest first, month by month. Photograph a receipt on your phone, forward the email, or drop in the PDF, and it is matched to its row.</p>
+    <p>At the end of the year the audit pack is one workbook of every row with a folder of the documents, named to match. Hand it to your accountant, or keep it for the day the ATO asks.</p>
+  </div>
+  <figure class="shot"><img src="assets/img/app-proof.webp" width="1200" height="813" loading="lazy" alt="Proof needed: 34 rows still need a document, listed by month with Attach and No receipt buttons."></figure>
+</section>
+
+<section class="wrap row flip">
+  <div class="row-text">
+    <h2>The BAS, from the invoices</h2>
+    <p>G1, 1A and 1B are added up from the sole trader's rows, with the GST read from each tax invoice rather than guessed from the amount. Mark a quarter lodged and Apex keeps what you lodged; if a row changes afterwards, it shows you what moved and which invoice it came from.</p>
+  </div>
+  <figure class="shot"><img src="assets/img/app-bas.webp" width="1200" height="813" loading="lazy" alt="BAS screen for the demo quarter with G1, 1A and 1B."></figure>
+</section>
+
+<section class="band" id="property">
+  <div class="wrap">
+    <h2>Property, treated by what it is used for</h2>
+    <p class="intro">The tax on a property follows what it was used for on each day, not what it is called. Apex keeps the periods, so a block of land, a build, a rental and the home you live in are each handled the way the law handles them.</p>
+    <ol class="timeline">
+      <li><b>Vacant land</b> Holding costs go to the cost base, not deductions (s 26-102).</li>
+      <li><b>Building</b> Construction costs are kept for capital works.</li>
+      <li class="long"><b>Rented</b> Interest and running costs are claimed; capital works (Div 43) and plant (Div 40) from your depreciation schedule.</li>
+      <li><b>Your home</b> Private, with the days counted for the main residence exemption.</li>
+    </ol>
+    <div class="row in-band">
+      <div class="row-text">
+        <h3>Loans split by purpose</h3>
+        <p>Loan interest follows what the money was used for, not which house secures it. Each draw is kept with its purpose, so a mixed loan is divided the right way and interest before a rental was available goes to its cost base.</p>
+        <h3>Everything else on the property</h3>
+        <p>Agent statements matched to the deposits, the cost base kept as you go, depreciation from the quantity surveyor's report, and the days that count for CGT when you sell.</p>
+        <p><a class="link" href="demo/#/properties">See the two properties in the demo</a></p>
       </div>
-      <ul class="ticks" aria-label="In short">
-        <li>No subscription</li>
-        <li>No telemetry</li>
-        <li>Your records stay home</li>
-      </ul>
-    </div>
-
-    <figure class="dash" aria-label="Example of the Apex home screen, with made-up figures">
-      <div class="dash-top">
-        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-        <span class="dash-url">apex · Home</span>
-      </div>
-      <div class="dash-body">
-        <div class="card card-kerb">
-          <p class="card-h">Tax position · 2025–26</p>
-          <p class="big mono">$2,244.90 <small>to pay</small></p>
-          <p class="muted">Whole estimate at this year's rates on $66,629 taxable income.</p>
-          <div class="bars">
-            <div class="bar"><span class="side side-p">Personal</span><i style="--w:100%"></i><b class="mono">$41,960</b></div>
-            <div class="bar"><span class="side side-b">Sole trader</span><i class="b" style="--w:68%"></i><b class="mono">$28,366</b></div>
-            <div class="bar"><span class="side side-r">Rental</span><i class="r neg" style="--w:9%"></i><b class="mono neg">−$3,697</b></div>
-          </div>
-        </div>
-        <div class="card card-needs">
-          <p class="card-h"><span class="warn" aria-hidden="true">▲</span> Needs you · 3 things</p>
-          <ul>
-            <li><b>Sort 12 transactions</b><span>Rules sorted 418 for you</span></li>
-            <li><b>Find 4 receipts</b><span>Biggest first: Office chair $489.00</span></li>
-            <li><b>Lodge the Jul–Sep BAS</b><span>1A $1,350.00 · due 28 Oct</span></li>
-          </ul>
-        </div>
-        <div class="card card-bas">
-          <p class="card-h">BAS · Jul–Sep</p>
-          <dl class="mono">
-            <div><dt>G1</dt><dd>$16,200</dd></div>
-            <div><dt>1A</dt><dd>$1,350</dd></div>
-            <div><dt>1B</dt><dd>$189 to check</dd></div>
-          </dl>
-        </div>
-      </div>
-      <figcaption>Figures from the live demo's made-up household.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="for wrap" aria-labelledby="for-h">
-  <h2 id="for-h" class="sr">Who it is for</h2>
-  <p class="for-lead">Made for the household that has a bit of everything:</p>
-  <div class="for-grid">
-    <div class="for-item"><span class="pip p"></span><b>A salary</b><span>Payslips, tax withheld, work deductions, private health cover.</span></div>
-    <div class="for-item"><span class="pip b"></span><b>A sole trader business on the side</b><span>Invoices out, GST, the quarterly BAS, car and home office.</span></div>
-    <div class="for-item"><span class="pip r"></span><b>A rental property</b><span>Rent in, costs and loan interest out, depreciation schedule.</span></div>
-  </div>
-</section>
-
-<section class="wrap block" id="how" aria-labelledby="how-h">
-  <p class="eyebrow">How it works</p>
-  <h2 id="how-h">Five sectors to a finished year</h2>
-  <ol class="laps">
-    <li>
-      <span class="lap">S1</span>
-      <h3>Bring in your money</h3>
-      <p>Upload CSV exports from each bank account, or connect a bank feed. Transfers between your own accounts and loan drawdowns are recognised and left out of money in and out.</p>
-    </li>
-    <li>
-      <span class="lap">S2</span>
-      <h3>Sort it</h3>
-      <p>Every row belongs to one side. Rules sort the regular ones, and shared bills like internet and phone split by a business-use percentage. Anything new waits in <em>To sort</em>.</p>
-    </li>
-    <li>
-      <span class="lap">S3</span>
-      <h3>Prove it</h3>
-      <p>Every claim links to its invoice or receipt. Snap it on the iPhone, forward the email or drop in a PDF; a local OCR model reads it and suggests the transaction it belongs to.</p>
-    </li>
-    <li>
-      <span class="lap">S4</span>
-      <h3>Let it work things out</h3>
-      <p>GST comes from the invoice. The BAS is built from every transaction. Car, home office and depreciation are worked every legal way, side by side, and the one that claims the most is marked <b>Best</b>.</p>
-    </li>
-    <li>
-      <span class="lap">S5</span>
-      <h3>Lodge with confidence</h3>
-      <p>The tax return screen shows the estimate, what it still needs and every figure by return item for your tax agent. The audit export gives a CSV plus a folder of the matching documents.</p>
-    </li>
-  </ol>
-</section>
-
-<section class="band" id="features" aria-labelledby="feat-h">
-  <div class="wrap block">
-    <p class="eyebrow">Features</p>
-    <h2 id="feat-h">Everything a messy tax year needs, in one place</h2>
-    <div class="grid">
-      <article class="feat">
-        <h3>Proof for every claim</h3>
-        <p><em>Proof needed</em> lists each claim with no receipt, biggest first, with an Attach button on each row. Nothing is claimed on a guess.</p>
-      </article>
-      <article class="feat">
-        <h3>BAS from the invoices</h3>
-        <p>G1, 1A and 1B box by box, with GST read from the tax invoice, not worked backwards from the amount. Mark it lodged, and see anything that changed after.</p>
-      </article>
-      <article class="feat">
-        <h3>Every method compared</h3>
-        <p>Cents per km or logbook, fixed-rate or actual home office, write-off or pool. Apex works each one out and recommends the best, and you can pick another for any year.</p>
-      </article>
-      <article class="feat">
-        <h3>Rental, properly</h3>
-        <p>Rent in, costs and loan interest by purpose, capital works (Division 43) and plant (Division 40) from your depreciation schedule, and property manager statements matched to the bank.</p>
-      </article>
-      <article class="feat">
-        <h3>The rule behind each figure</h3>
-        <p>Every calculation names the ATO rule or ruling it follows, at that year's rates, so you and your tax agent can check the working instead of trusting a black box.</p>
-      </article>
-      <article class="feat">
-        <h3>Tax return estimate</h3>
-        <p>Salary by employer, tax withheld, Medicare levy and surcharge, offsets, Division 293, and each figure by return item. Enter the notice of assessment afterwards to compare.</p>
-      </article>
-      <article class="feat">
-        <h3>Invoices and bills</h3>
-        <p>Build and email sales invoices with files attached, match deposits to them, track supplier bills, and see recurring bills on a cash flow calendar.</p>
-      </article>
-      <article class="feat">
-        <h3>Super and net worth</h3>
-        <p>Your SMSF or fund, contributions against the caps, carry-forward room, and net worth over time, all from the same records as your tax.</p>
-      </article>
-      <article class="feat">
-        <h3>iPhone receipt capture</h3>
-        <p>The Apex iPhone app scans receipts and invoices and sends them to your own copy, at home or away. OCR runs on your own hardware.</p>
-      </article>
-      <article class="feat">
-        <h3>Audit pack in one click</h3>
-        <p>A CSV of the year plus a folder of every document, named to match the references in the CSV. Ready for your accountant, or an ATO review.</p>
-      </article>
-      <article class="feat">
-        <h3>AI access, on your terms</h3>
-        <p>Give Claude or another AI a scoped key and it can read and help sort your records through an MCP endpoint. Every request is logged, and keys can be read-only.</p>
-      </article>
-      <article class="feat">
-        <h3>Light and dark</h3>
-        <p>A fast web app for the desktop and phone that follows your system theme, with a change log on every record so you can see who changed what, and when.</p>
-      </article>
+      <figure class="shot"><img src="assets/img/app-loans.webp" width="1200" height="813" loading="lazy" alt="Loans screen: interest charged, the share deductible against rent, and the home loan secured by the house."></figure>
     </div>
   </div>
 </section>
 
-<section id="property" aria-labelledby="property-h">
-  <div class="wrap block">
-    <p class="eyebrow">Property</p>
-    <h2 id="property-h">Every property, treated by what it is used for</h2>
-    <p class="lede">A property's tax depends on its purpose on each day: rented, lived in, both, or vacant land. Apex keeps those periods and treats every cost to match, so a house that was once a home, or land that became a rental, is still handled properly.</p>
-    <div class="timeline" aria-label="Example: periods of use for one property">
-      <div class="seg vacant" style="--f:2"><b>Vacant land</b><span>Holding costs go to the cost base, not deductions (s 26-102)</span></div>
-      <div class="seg build" style="--f:2"><b>Building</b><span>Construction costs kept for capital works</span></div>
-      <div class="seg rent" style="--f:4"><b>Rented</b><span>Rent, interest and running costs claimed; Div 43 and Div 40 depreciation</span></div>
-      <div class="seg home" style="--f:2"><b>Your home</b><span>Private, and days counted for the main residence exemption</span></div>
+<section class="wrap" id="worth">
+  <div class="row">
+    <div class="row-text">
+      <h2>Super and net worth, from the same records</h2>
+      <p>Apex already holds every bank row, every tax figure, both houses and both loans, so net worth is not a separate spreadsheet you forget to update. The demo household owns $1.92 million, owes $907,000 on two mortgages and a card, and is worth $1,010,824.</p>
+      <p>Super is tied in the same way. The personal contribution paid from the bank account is the deduction on the return, and the concessional cap, carry-forward room and Division 293 are worked out year by year.</p>
     </div>
-    <div class="grid">
-      <article class="feat">
-        <h3>Periods of use</h3>
-        <p>Rental, home, both or vacant, with dates. Each cost lands on the right side for the day it was paid, and part-year use is apportioned.</p>
-      </article>
-      <article class="feat">
-        <h3>Interest by purpose</h3>
-        <p>Loan interest follows what the borrowed money was used for, not which property secures it. Mixed loans are split, and offset accounts are counted.</p>
-      </article>
-      <article class="feat">
-        <h3>Cost base, kept as you go</h3>
-        <p>Purchase costs, stamp duty, holding costs that can't be claimed and capital improvements build the CGT cost base, so the sale is ready to work out.</p>
-      </article>
-      <article class="feat">
-        <h3>Depreciation from your schedule</h3>
-        <p>Capital works (Division 43) and plant (Division 40) from the quantity surveyor's report, plus assets you buy later, at the most the law allows.</p>
-      </article>
-      <article class="feat">
-        <h3>Main residence and CGT</h3>
-        <p>Days as your home, days rented and the rules for a home first used to earn income, so a partial exemption comes from records, not memory.</p>
-      </article>
-      <article class="feat">
-        <h3>Agent statements matched</h3>
-        <p>Property manager statements are read and matched to the bank deposit, so rent, fees and repairs count once, on their own days.</p>
-      </article>
+    <figure class="shot"><img src="assets/img/app-worth.webp" width="1200" height="813" loading="lazy" alt="Net worth: $1,010,824 net, $1,917,564 owned, $906,740 owed, by month and by part of life, with the home and rental against their loans."></figure>
+  </div>
+  <div class="row flip">
+    <div class="row-text">
+      <h3>How much to put in this year</h3>
+      <p>The plan compares the cap alone, the cap plus the oldest unused amount before it expires, and a lump sum using everything carried forward, with the 30 June balance each would leave.</p>
+      <p><a class="link" href="demo/#/super">Open Super and net worth in the demo</a></p>
     </div>
-    <a class="btn btn-ghost" href="demo/#/rental" style="margin-top:24px">See a rental in the live demo</a>
+    <figure class="shot"><img src="assets/img/app-plan.webp" width="1200" height="813" loading="lazy" alt="How much to contribute this year: recommended cap plus oldest year, with unused cap amounts carried in by year."></figure>
   </div>
 </section>
 
-<section class="band" id="worth" aria-labelledby="worth-h">
-  <div class="wrap block split">
-    <div>
-      <p class="eyebrow">Super and net worth</p>
-      <h2 id="worth-h">One picture of everything you own and owe</h2>
-      <p class="lede">Because Apex already holds every bank row, every tax figure and every property, your super and net worth are not a separate spreadsheet. They come from the same records, so they are always up to date.</p>
-      <ul class="facts">
-        <li><b>Self-managed or retail super.</b> Holdings, employer and personal contributions, and each 30 June balance.</li>
-        <li><b>Caps worked out for you.</b> Concessional cap, carry-forward room and Division 293, year by year, from the same pays and contributions your return uses.</li>
-        <li><b>Contributions tied to the bank.</b> A personal contribution paid from your account is the same row that becomes a deduction on your return.</li>
-        <li><b>Net worth over time.</b> Property values, super, bank balances, loans and anything else you add, charted month by month.</li>
-      </ul>
-    </div>
-    <figure class="worth-card" aria-label="Example net worth, with made-up figures">
-      <div class="card card-kerb">
-        <p class="card-h">Net worth · made-up household</p>
-        <p class="big mono">$633,124</p>
-        <dl class="worth mono">
-          <div><dt><span class="pip r"></span>Rental property</dt><dd>$615,000</dd></div>
-          <div><dt><span class="pip b"></span>Self-managed super</dt><dd>$367,184</dd></div>
-          <div><dt><span class="pip p"></span>Cash and car</dt><dd>$45,380</dd></div>
-          <div class="neg"><dt><span class="pip neg-pip"></span>Loan and card</dt><dd>−$394,440</dd></div>
-        </dl>
-        <p class="card-h" style="margin-top:18px">Super caps · 2026–27</p>
-        <div class="cap"><span>Concessional used so far</span><i style="--w:33%"></i><b class="mono">$10,654 of $32,500</b></div>
-        <p class="muted">Carry-forward room from earlier years is added when your balance allows it.</p>
-      </div>
-      <a class="btn btn-ghost" href="demo/#/super">See it in the live demo</a>
-    </figure>
+<section class="wrap row flip">
+  <div class="row-text">
+    <h2>A return estimate you can check</h2>
+    <p>Salary by employer, tax withheld, net business income, net rent, deductions, Medicare levy and surcharge, offsets and Division 293, laid out by return item. Each figure names the rule it used at that year's rates, so your tax agent can follow the working instead of trusting a number.</p>
+    <p>Where the law gives a choice, such as cents per kilometre or logbook, or fixed-rate or actual home office, Apex works out each one and marks the best. You can still pick another.</p>
   </div>
+  <figure class="shot"><img src="assets/img/app-tax.webp" width="1200" height="813" loading="lazy" alt="Tax return screen for the demo year."></figure>
 </section>
 
-<section class="wrap block" id="screens" aria-labelledby="screens-h">
-  <p class="eyebrow">Screens</p>
-  <h2 id="screens-h">A look inside</h2>
-  <div class="tabs" role="tablist" aria-label="Screens">
-    <button role="tab" id="t-home" aria-controls="p-home" aria-selected="true">Home</button>
-    <button role="tab" id="t-tx" aria-controls="p-tx" aria-selected="false" tabindex="-1">Transactions</button>
-    <button role="tab" id="t-biz" aria-controls="p-biz" aria-selected="false" tabindex="-1">Business</button>
-    <button role="tab" id="t-bas" aria-controls="p-bas" aria-selected="false" tabindex="-1">BAS</button>
-    <button role="tab" id="t-inv" aria-controls="p-inv" aria-selected="false" tabindex="-1">Invoices</button>
-    <button role="tab" id="t-rent" aria-controls="p-rent" aria-selected="false" tabindex="-1">Rental</button>
-    <button role="tab" id="t-tax" aria-controls="p-tax" aria-selected="false" tabindex="-1">Tax return</button>
-    <button role="tab" id="t-super" aria-controls="p-super" aria-selected="false" tabindex="-1">Super</button>
-    <button role="tab" id="t-light" aria-controls="p-light" aria-selected="false" tabindex="-1">Light</button>
-  </div>
-  <div class="shots">
-    <figure role="tabpanel" id="p-home" aria-labelledby="t-home"><img src="assets/img/demo-home-dark.webp" width="1512" height="900" alt="Home screen: the year's tax position, income by side, what needs you and bills due" loading="lazy"><figcaption>Home: the year's tax position worked out, taxable income by side, and what needs you next.</figcaption></figure>
-    <figure role="tabpanel" id="p-tx" aria-labelledby="t-tx" hidden><img src="assets/img/demo-money-dark.webp" width="1512" height="900" alt="Transactions screen with money in and out by category" loading="lazy"><figcaption>Transactions: every row for the year, by category, filtered by side.</figcaption></figure>
-    <figure role="tabpanel" id="p-biz" aria-labelledby="t-biz" hidden><img src="assets/img/demo-business-dark.webp" width="1512" height="900" alt="Business screen with income and costs by month" loading="lazy"><figcaption>Business: sole trader income and costs by month, on the lines of the business schedule.</figcaption></figure>
-    <figure role="tabpanel" id="p-bas" aria-labelledby="t-bas" hidden><img src="assets/img/demo-bas-dark.webp" width="1512" height="900" alt="BAS screen with G1, 1A and 1B by quarter" loading="lazy"><figcaption>BAS: G1, 1A and 1B for each quarter, with GST credits waiting on their supplier invoices called out.</figcaption></figure>
-    <figure role="tabpanel" id="p-inv" aria-labelledby="t-inv" hidden><img src="assets/img/demo-invoices-dark.webp" width="1512" height="900" alt="Invoices screen with issued and draft invoices" loading="lazy"><figcaption>Invoices: build, preview and send invoices, and see each one matched to the payment that paid it.</figcaption></figure>
-    <figure role="tabpanel" id="p-rent" aria-labelledby="t-rent" hidden><img src="assets/img/demo-rental-dark.webp" width="1512" height="900" alt="Rental property screen with depreciation figures" loading="lazy"><figcaption>Rental: rent in, costs and depreciation out, and property manager statements.</figcaption></figure>
-    <figure role="tabpanel" id="p-tax" aria-labelledby="t-tax" hidden><img src="assets/img/demo-tax-dark.webp" width="1512" height="900" alt="Tax return screen in the form's order with the estimate" loading="lazy"><figcaption>Tax return: in the form's own order, each part with its total and the working behind it.</figcaption></figure>
-    <figure role="tabpanel" id="p-super" aria-labelledby="t-super" hidden><img src="assets/img/demo-super-dark.webp" width="1512" height="900" alt="Super and net worth screen" loading="lazy"><figcaption>Super and net worth: the fund, contributions against the caps, and everything you own and owe.</figcaption></figure>
-    <figure role="tabpanel" id="p-light" aria-labelledby="t-light" hidden><img src="assets/img/demo-home-light.webp" width="1512" height="900" alt="Home screen in the light theme" loading="lazy"><figcaption>The light theme. Apex follows your system, or pick one.</figcaption></figure>
-  </div>
-  <p class="note">Screenshots are from the live demo: a made-up household, not anyone's real records.</p>
-  <div class="demo-cta">
-    <div>
-      <h3>Drive it yourself</h3>
-      <p>The live demo is the real Apex web app, running in your browser on a made-up household. Click through every screen; nothing you do is saved or sent anywhere.</p>
-    </div>
-    <a class="btn" href="demo/#/home">Open the live demo</a>
-  </div>
+<section class="wrap more">
+  <h2>Also in the box</h2>
+  <ul>
+    <li><b>Invoices and bills.</b> Send invoices with files attached, match payments to them, and track supplier bills on a cash flow calendar.</li>
+    <li><b>iPhone receipt capture.</b> Scan a receipt and it goes to your own copy. Text is read on your own hardware.</li>
+    <li><b>Bank files and feeds.</b> CSV exports from banks and ledger apps, each account kept apart, with transfers between your own accounts linked.</li>
+    <li><b>Budgets and cash flow.</b> Budgets by category, recurring bills found for you, and goals.</li>
+    <li><b>A change log on everything.</b> Who changed what, and when, on every record.</li>
+    <li><b>AI access on your terms.</b> Give Claude or another assistant a scoped key through an MCP endpoint. Every request is logged and keys can be read-only.</li>
+  </ul>
 </section>
 
-<section class="band" id="yours" aria-labelledby="yours-h">
-  <div class="wrap block split">
-    <div>
-      <p class="eyebrow">Your data</p>
-      <h2 id="yours-h">Your records never leave your garage</h2>
-      <p class="lede">Apex runs on a computer you own: a home server, a NAS or a Mac. It is a handful of containers started with Docker. Nothing goes to anyone else's server unless you switch on an extra.</p>
+<section class="band" id="yours">
+  <div class="wrap row">
+    <div class="row-text">
+      <h2>Your records stay in your house</h2>
+      <p>Apex runs on a computer you own: a home server, a NAS or a Mac. Nothing goes to anyone else's server unless you switch an extra on, such as a bank feed or emailing an invoice.</p>
     </div>
-    <ul class="facts">
-      <li><b>No licence, no lock-in.</b> Nothing expires, and no licence state can hide or delete a record.</li>
-      <li><b>No telemetry.</b> It never phones home or checks for updates by itself.</li>
-      <li><b>Every upload virus-scanned</b> before it is stored.</li>
-      <li><b>Backups and a restore drill</b> built in.</li>
-      <li><b>Passkey sign-in</b>, with an optional app lock.</li>
-      <li><b>Export everything</b> as CSV, XLSX or an audit pack, any time.</li>
+    <ul class="plain">
+      <li>No subscription, no licence key, nothing that expires.</li>
+      <li>No telemetry. It does not phone home.</li>
+      <li>Every upload is virus-scanned before it is stored.</li>
+      <li>Backups, with a restore drill to prove they work.</li>
+      <li>Passkey sign-in and an optional app lock.</li>
+      <li>Export everything as CSV, XLSX or an audit pack, any time.</li>
     </ul>
   </div>
 </section>
 
-<section class="wrap block" id="faq" aria-labelledby="faq-h">
-  <p class="eyebrow">FAQ</p>
-  <h2 id="faq-h">Questions</h2>
-  <div class="faq">
-    <details>
-      <summary>Is this tax advice?</summary>
-      <p>No. Apex keeps your records and works out estimates at each year's rates, naming the ATO rule it used. It is a tool for you and your registered tax agent to check against, not a replacement for advice.</p>
-    </details>
-    <details>
-      <summary>Do I still need a tax agent?</summary>
-      <p>That is up to you. Many people lodge their own BAS and hand their agent the return pack: every figure by return item, plus the documents behind it. Agents tend to like that.</p>
-    </details>
-    <details>
-      <summary>Where are my records kept?</summary>
-      <p>On your own hardware, in your own database and document store. The optional extras, such as bank feeds or emailing invoices, are off until you turn them on.</p>
-    </details>
-    <details>
-      <summary>Can I bring my history from another app?</summary>
-      <p>Yes. Apex reads CSV exports from banks and from common ledger and budgeting apps, keeps each account apart, and can compare a completed year against the figures you lodged.</p>
-    </details>
-    <details>
-      <summary>Is the iPhone app in the App Store?</summary>
-      <p>Not yet. Today you build it onto your own phone with Xcode. It pairs with your copy of Apex and sends receipts to it.</p>
-    </details>
-    <details>
-      <summary>What does it cost?</summary>
-      <p>There is no subscription and no licence key. Early access is by invitation while the self-hosting package is finished.</p>
-    </details>
-  </div>
+<section class="wrap" id="faq">
+  <h2>Questions</h2>
+  <dl class="faq">
+    <dt>Is this tax advice?</dt>
+    <dd>No. Apex keeps your records and works out estimates at each year's rates, naming the ATO rule it used. It is a tool for you and your registered tax agent to check against, not a replacement for advice.</dd>
+    <dt>Do I still need a tax agent?</dt>
+    <dd>That is up to you. Plenty of people lodge their own BAS and hand their agent the return pack: every figure by return item, with the documents behind it.</dd>
+    <dt>Where are my records kept?</dt>
+    <dd>On your own hardware, in your own database and document store. The optional extras are off until you turn them on.</dd>
+    <dt>Can I bring my history from another app?</dt>
+    <dd>Yes. Apex reads CSV exports from banks and from common ledger and budgeting apps, keeps each account apart, and can compare a finished year against what you lodged.</dd>
+    <dt>Is the iPhone app in the App Store?</dt>
+    <dd>Not yet. For now you build it onto your own phone with Xcode, and it pairs with your copy of Apex.</dd>
+    <dt>Is the demo safe to click around?</dt>
+    <dd>Yes. It runs in your browser from a recording of a made-up household. Nothing you do is saved or sent, and the next visitor sees it fresh.</dd>
+    <dt>What does it cost?</dt>
+    <dd>There is no subscription. Early access is by invitation while the self-hosting package is finished.</dd>
+  </dl>
 </section>
 
-<section class="access" id="access" aria-labelledby="access-h">
-  <div class="kerb" aria-hidden="true"></div>
-  <div class="wrap block access-in">
-    <img src="assets/icons/mark.svg" alt="" width="72" height="72">
-    <h2 id="access-h">Get on the grid</h2>
-    <p class="lede">Apex is in private early access while it is packaged for self-hosting. Ask to be told when your copy is ready.</p>
-    <a class="btn" href="https://github.com/kavo91/apex-accounting-site/issues/new?title=Early%20access%20request&amp;body=I%27d%20like%20to%20try%20Apex%20Accounting.%0A%0AWhat%20I%27d%20run%20it%20on%20(NAS%2C%20Mac%2C%20home%20server)%3A%0A" rel="noopener">Ask for early access on GitHub</a>
-  </div>
+<section class="wrap access" id="access">
+  <h2>Want a copy?</h2>
+  <p>Apex is in private early access while it is packaged for self-hosting. Open an issue on GitHub and say what you would run it on, and you will hear when it is ready.</p>
+  <p><a class="btn" href="https://github.com/kavo91/apex-accounting-site/issues/new?title=Early%20access%20request&amp;body=I%27d%20like%20to%20try%20Apex%20Accounting.%0A%0AWhat%20I%27d%20run%20it%20on%20(NAS%2C%20Mac%2C%20home%20server)%3A%0A" rel="noopener">Ask for early access on GitHub</a></p>
 </section>
 
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="brand">
-      <img src="assets/icons/mark.svg" alt="" width="28" height="28">
-      <span class="brand-word"><b>Apex</b><small>Accounting</small></span>
-    </div>
-    <p>Made by Outlap. Apex is not affiliated with the Australian Taxation Office. Estimates are general information, not financial or tax advice.</p>
-    <p class="muted">© 2026 Outlap</p>
+    <p><img src="assets/icons/mark.svg" alt="" width="22" height="22"> Apex Accounting, made by Outlap. © 2026</p>
+    <p>Not affiliated with the Australian Taxation Office. Estimates are general information, not financial or tax advice.</p>
   </div>
 </footer>
-
-<script src="assets/site.js" defer></script>
 </body>
 </html>
