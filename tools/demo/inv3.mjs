@@ -1,0 +1,16 @@
+import { chromium } from '/home/claude/australian-tax-tool/node_modules/.pnpm/playwright-core@1.63.0/node_modules/playwright-core/index.mjs';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark', deviceScaleFactor: 2 });
+const errs=[]; p.on('pageerror', e => errs.push(e.message));
+await p.goto('http://localhost:8765/demo/#/invoices'); await p.waitForTimeout(2500);
+await p.getByRole('button', { name: 'Preview and send' }).first().click(); await p.waitForTimeout(2000);
+const dl = p.waitForEvent('download', { timeout: 5000 }).catch(()=>null);
+await p.getByRole('button', { name: 'Download PDF' }).first().click(); const d = await dl; console.log('download', d && d.suggestedFilename());
+await p.waitForTimeout(800);
+const h = p.getByRole('button', { name: 'Download PDF' }).first(); await h.scrollIntoViewIfNeeded();
+await p.screenshot({ path: 'hi/inv-send.png' });
+await p.goto('http://localhost:8765/demo/#/invoices'); await p.waitForTimeout(2000);
+await p.getByRole('button', { name: 'Change' }).first().click(); await p.waitForTimeout(2000);
+await p.evaluate(() => { const e=[...document.querySelectorAll('h3,h4')].find(x=>/change draft/i.test(x.textContent)); if(e){e.scrollIntoView(); scrollBy(0,-90);} }); await p.waitForTimeout(800);
+await p.screenshot({ path: 'hi/inv-edit.png' });
+console.log(errs); await b.close();

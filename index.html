@@ -28,9 +28,9 @@
   "@type": "SoftwareApplication",
   "name": "Apex Accounting",
   "applicationCategory": "FinanceApplication",
-  "operatingSystem": "Self-hosted (Docker) with a web app and an iPhone companion",
+  "operatingSystem": "Self-hosted as one Docker container, with a web app and an iPhone companion",
   "description": "Personal tax and finance app for an Australian household: bank rows sorted by side, receipts linked to every claim, BAS from invoices, depreciation, rental schedules and a tax return estimate with the ATO rule behind every figure.",
-  "featureList": ["Personal, sole trader and rental sides", "Receipt and invoice proof for every claim", "BAS (G1, 1A, 1B) built from transactions", "Every legal method compared, best marked", "Depreciation and instant asset write-off", "Rental schedule with Division 40 and 43", "Tax return estimate by return item", "Audit export: CSV plus matching documents", "iPhone receipt capture with local OCR", "AI access through a scoped MCP endpoint"]
+  "featureList": ["Personal, sole trader and rental sides", "Receipt and invoice proof for every claim", "BAS (G1, 1A, 1B) built from transactions", "Every legal method compared, best marked", "Depreciation and instant asset write-off", "Depreciation schedule kept line by line (Division 40 and 43)", "Every individual return question, item 13 partnership and trust statements, foreign dividends", "Tax return estimate by return item", "Tax agent Excel workbook with traceable formulas and document links", "iPhone receipt capture with local OCR", "AI access through a scoped MCP endpoint"]
 }
 </script>
 </head>
@@ -76,7 +76,7 @@
   <div class="row-text">
     <h2>A receipt behind every claim</h2>
     <p>If a row counts on your return, Apex wants its invoice, receipt or payslip. Proof needed lists the rows still missing one, biggest first, month by month. Photograph a receipt on your phone, forward the email, or drop in the PDF, and it is matched to its row.</p>
-    <p>At the end of the year the audit pack is one workbook of every row with a folder of the documents, named to match. Hand it to your accountant, or keep it for the day the ATO asks.</p>
+    <p>At the end of the year, Compile for my tax accountant makes one Excel workbook. Its formulas trace every return box back to the rows behind it, and each row links to its document in the folder beside it, so your accountant can click from a figure to the receipt.</p>
   </div>
   <figure class="shot"><img src="assets/img/app-proof.webp" width="1200" height="813" loading="lazy" alt="Proof needed: 34 rows still need a document, listed by month with Attach and No receipt buttons."></figure>
 </section>
@@ -105,8 +105,9 @@
   <div class="row-text">
     <h2>The BAS, from the invoices</h2>
     <p>G1, 1A and 1B are added up from the sole trader's rows, with the GST read from each tax invoice rather than guessed from the amount. Mark a quarter lodged and Apex keeps what you lodged; if a row changes afterwards, it shows you what moved and which invoice it came from.</p>
+    <p>On the Business screen, Income and GST puts the year in one place: what the business took in with GST, the GST that belongs to the ATO, income without it, the credits, and each quarter's BAS lodged and paid, matched to the bank payment.</p>
   </div>
-  <figure class="shot"><img src="assets/img/app-bas.webp" width="1200" height="813" loading="lazy" alt="BAS screen for the demo quarter with G1, 1A and 1B."></figure>
+  <figure class="shot"><img src="assets/img/app-bas.webp" width="1200" height="813" loading="lazy" alt="Income and GST for the demo year: G1 $32,400, GST on sales $2,700, income without GST $29,700, and each quarter with its BAS."></figure>
 </section>
 
 <section class="band" id="property">
@@ -124,7 +125,7 @@
         <h3>Loans split by purpose</h3>
         <p>Loan interest follows what the money was used for, not which house secures it. Each draw is kept with its purpose, so a mixed loan is divided the right way and interest before a rental was available goes to its cost base.</p>
         <h3>Everything else on the property</h3>
-        <p>Agent statements matched to the deposits, the cost base kept as you go, depreciation from the quantity surveyor's report, and the days that count for CGT when you sell.</p>
+        <p>Agent statements matched to the deposits, the cost base kept as you go, and the days that count for CGT when you sell. The quantity surveyor's depreciation schedule is kept line by line, Division 40 and 43, and anything you buy later joins it as its own line.</p>
         <p><a class="link" href="demo/#/properties">See the two properties in the demo</a></p>
       </div>
       <figure class="shot"><img src="assets/img/app-loans.webp" width="1200" height="813" loading="lazy" alt="Loans screen: interest charged, the share deductible against rent, and the home loan secured by the house."></figure>
@@ -153,18 +154,19 @@
 
 <section class="wrap row flip">
   <div class="row-text">
-    <h2>A return estimate you can check</h2>
-    <p>Salary by employer, tax withheld, net business income, net rent, deductions, Medicare levy and surcharge, offsets and Division 293, laid out by return item. Each figure names the rule it used at that year's rates, so your tax agent can follow the working instead of trusting a number.</p>
+    <h2>The whole return, question by question</h2>
+    <p>The tax return screen follows the form. Every question an individual can be asked has a place: salary by employer, interest and dividends (foreign company dividends too, with the foreign tax offset), partnership and trust statements entered label by label at item 13, capital gains, foreign income, rent, deductions D1 to D15, offsets, Medicare, and private health insurance read straight from your insurer's statement.</p>
+    <p>Each figure names the rule it used at that year's rates and shows how it was reached, so your tax agent can follow the working instead of trusting a number.</p>
     <p>Where the law gives a choice, such as cents per kilometre or logbook, or fixed-rate or actual home office, Apex works out each one and marks the best. You can still pick another.</p>
   </div>
-  <figure class="shot"><img src="assets/img/app-tax.webp" width="1200" height="813" loading="lazy" alt="Tax return screen for the demo year."></figure>
+  <figure class="shot"><img src="assets/img/app-tax.webp" width="1200" height="813" loading="lazy" alt="Tax return parts in form order: income, supplementary income, deductions, other items, private health insurance, partnerships and trusts, taxable income and result."></figure>
 </section>
 
 <section class="wrap more">
   <h2>Also in the box</h2>
   <ul>
     <li><b>iPhone receipt capture.</b> Scan a receipt and it goes to your own copy. Text is read on your own hardware.</li>
-    <li><b>Bank files and feeds.</b> CSV exports from banks and ledger apps, each account kept apart, with transfers between your own accounts linked.</li>
+    <li><b>Bank files and feeds.</b> CSV exports from banks and ledger apps, each account kept apart. Transfers between your own accounts link themselves, and one whose other side isn't in Apex yet asks which account it went to.</li>
     <li><b>Budgets and cash flow.</b> Budgets by category, recurring bills found for you, and goals.</li>
     <li><b>A change log on everything.</b> Who changed what, and when, on every record.</li>
     <li><b>AI access on your terms.</b> Give Claude or another assistant a scoped key through an MCP endpoint. Every request is logged and keys can be read-only.</li>
@@ -175,7 +177,7 @@
   <div class="wrap row">
     <div class="row-text">
       <h2>Your records stay in your house</h2>
-      <p>Apex runs on a computer you own: a home server, a NAS or a Mac. Nothing goes to anyone else's server unless you switch an extra on, such as a bank feed or emailing an invoice.</p>
+      <p>Apex runs on a computer you own: a home server, a NAS or a Mac. It is one Docker container holding the app, its database, the virus scanner and backups, with your records in one volume. Nothing goes to anyone else's server unless you switch an extra on, such as a bank feed or emailing an invoice.</p>
     </div>
     <ul class="plain">
       <li>No subscription, no licence key, nothing that expires.</li>
@@ -203,14 +205,16 @@
     <dd>Not yet. For now you build it onto your own phone with Xcode, and it pairs with your copy of Apex.</dd>
     <dt>Is the demo safe to click around?</dt>
     <dd>Yes. It runs in your browser from a recording of a made-up household. Nothing you do is saved or sent, and the next visitor sees it fresh.</dd>
+    <dt>How do I run it?</dt>
+    <dd>One Docker container on Apple silicon, Intel or Linux. It sets itself up on an empty volume the first time and prints a setup ticket for your first passkey. A backup is one command. To upgrade, pull the new image and start it again; Apex saves a copy of the database before it changes anything.</dd>
     <dt>What does it cost?</dt>
-    <dd>There is no subscription. Early access is by invitation while the self-hosting package is finished.</dd>
+    <dd>There is no subscription and no licence key. Copies are by invitation for now.</dd>
   </dl>
 </section>
 
 <section class="wrap access" id="access">
   <h2>Want a copy?</h2>
-  <p>Apex is in private early access while it is packaged for self-hosting. Open an issue on GitHub and say what you would run it on, and you will hear when it is ready.</p>
+  <p>Apex is shared by invitation for now. Open an issue on GitHub and say what you would run it on, and you will hear back.</p>
   <p><a class="btn" href="https://github.com/kavo91/apex-accounting-site/issues/new?title=Early%20access%20request&amp;body=I%27d%20like%20to%20try%20Apex%20Accounting.%0A%0AWhat%20I%27d%20run%20it%20on%20(NAS%2C%20Mac%2C%20home%20server)%3A%0A" rel="noopener">Ask for early access on GitHub</a></p>
 </section>
 
